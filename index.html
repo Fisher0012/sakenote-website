@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sake Note — Japanese Sake Tasting Journal for iOS</title>
+  <meta name="description" content="Record every sake you taste: brewery, prefecture, rice variety, polishing ratio, SMV, acidity, aromas, taste, and finish. A nihonshu tasting journal with tags and CSV export. No ads, 100% offline. iOS app.">
+  <meta name="keywords" content="sake journal, nihonshu, japanese sake, tasting notes, sake log, sake diary, junmai, daiginjo, ginjo, brewery, kura, sake rating">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sake Note — Japanese Sake Tasting Journal">
+  <meta property="og:description" content="Record every sake you taste: brewery, polishing ratio, SMV, aromas, taste, and finish. No ads, 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fisher0012.github.io/sakenote-website/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sake Note — Japanese Sake Tasting Journal">
+  <meta name="twitter:description" content="Record every sake you taste: brewery, polishing ratio, SMV, aromas, taste, and finish. No ads, 100% offline.">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://fisher0012.github.io/sakenote-website/">
+
+  <!-- schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Sake Note",
+    "operatingSystem": "iOS",
+    "applicationCategory": "FoodAndDrinkApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "3.99",
+      "priceCurrency": "USD"
+    },
+    "description": "Record every sake you taste: brewery, prefecture, rice variety, polishing ratio, SMV, acidity, aromas, taste, and finish. A nihonshu tasting journal with tags and CSV export. No ads, 100% offline.",
+    "url": "https://apps.apple.com/app/id6771407820"
+  }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --sake:       #8B6914;
+      --sake-light: #F5F0E4;
+      --sake-dark:  #5C4610;
+      --bg:         #FAFAF8;
+      --card:       #FFFFFF;
+      --text:       #1A1A1A;
+      --muted:      #666666;
+      --border:     #E8E2D4;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sake);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--sake);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 48px;
+      transition: background 0.15s;
+    }
+
+    .badge:hover { background: #6E5210; }
+
+    .badge .price {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.75;
+      border-left: 1px solid rgba(255,255,255,0.4);
+      padding-left: 10px;
+      margin-left: 2px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 44px 0 18px;
+    }
+
+    .features {
+      list-style: none;
+    }
+
+    .features li {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+    }
+
+    .features li strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .features li span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--sake-light);
+      color: var(--sake-dark);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .highlight {
+      background: var(--sake-light);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin: 36px 0;
+      border: 1px solid #D4C9A8;
+    }
+
+    .highlight p {
+      font-size: 15px;
+      color: #3A2A00;
+    }
+
+    .links {
+      margin-top: 44px;
+      display: flex;
+      gap: 24px;
+    }
+
+    .links a {
+      font-size: 14px;
+      color: var(--sake-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .links a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: #AAA;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <p class="hero-label">Japanese Sake Tasting Journal</p>
+    <h1>Sake Note</h1>
+    <p class="tagline">Every cup tells a story. Record the aroma, taste, and finish before the tokkuri is empty.</p>
+
+    <a class="badge" href="https://apps.apple.com/app/id6771407820">
+      Download on the App Store
+      <span class="price">$3.99</span>
+    </a>
+
+    <h2>Features</h2>
+    <ul class="features">
+
+      <li>
+        <strong>Detailed Tasting Entries</strong>
+        <span>Log sake name, brewery (kura), prefecture, rice variety, type, color, ABV, polishing ratio, SMV, and acidity for every sake you try.</span>
+      </li>
+
+      <li>
+        <strong>Aroma, Taste &amp; Finish Tags</strong>
+        <span>Choose from 23 aroma tags across 4 categories, 12 taste tags, and 12 finish tags to capture your experience precisely.</span>
+      </li>
+
+      <li>
+        <strong>Serving Temperature &amp; Vessel</strong>
+        <span>Record how you enjoyed it — from yukibie (5°C) to tobikirikan (55°C+), with 7 vessel choices including ochoko, guinomi, and masu.</span>
+      </li>
+
+      <li>
+        <strong>Color &amp; Rating</strong>
+        <span>Pick from 6 sake colors and rate each sake on a 5-star scale to build your personal ranking.</span>
+      </li>
+
+      <li>
+        <strong>Free-form Notes</strong>
+        <span>Add your own tasting notes and impressions in free text — no constraints on how you describe it.</span>
+      </li>
+
+      <li>
+        <strong>Search &amp; Filter</strong>
+        <span>Find entries instantly by name, brewery, or prefecture. Filter by sake type with a single tap.</span>
+      </li>
+
+      <li>
+        <strong>Statistics</strong>
+        <span>See your total entries, unique breweries, types tried, average rating, and average ABV at a glance.</span>
+      </li>
+
+      <li>
+        <strong>CSV Export</strong>
+        <span>Export your entire tasting library to CSV for backup, spreadsheet analysis, or sharing with friends.</span>
+      </li>
+
+    </ul>
+
+    <h2>13 Sake Types Supported</h2>
+    <div class="tag-grid">
+      <span class="tag">Junmai Daiginjo</span>
+      <span class="tag">Daiginjo</span>
+      <span class="tag">Junmai Ginjo</span>
+      <span class="tag">Ginjo</span>
+      <span class="tag">Tokubetsu Junmai</span>
+      <span class="tag">Tokubetsu Honjozo</span>
+      <span class="tag">Junmai</span>
+      <span class="tag">Honjozo</span>
+      <span class="tag">Futsu-shu</span>
+      <span class="tag">Nigori</span>
+      <span class="tag">Sparkling</span>
+      <span class="tag">Koshu</span>
+      <span class="tag">Other</span>
+    </div>
+
+    <div class="highlight">
+      <p><strong>100% offline. No ads. No account. No data collection.</strong><br>
+      Your tasting notes are stored entirely on your device. Nothing leaves your iPhone.</p>
+    </div>
+
+    <div class="links">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+
+    <footer>Sake Note &copy; 2026 Donnie Shang</footer>
+
+  </div>
+</body>
+</html>
